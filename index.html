@@ -62,15 +62,15 @@
       factual accuracy on popularity-stratified questions (PopQA).
     </p>
     <table>
-      <tr><th>Finding</th><th>Result</th></tr>
-      <tr><td>Factuality (N=100 PopQA)</td><td>INT4 ≈ FP16, McNemar p=1.0, CI [−0.10, +0.08] — <strong>null</strong></td></tr>
-      <tr><td>Memorization (N=40, 3 precisions)</td><td>GAP declines monotonically FP16 0.025 → INT8 0.017 → INT4 0.000 — <strong>directional, underpowered</strong></td></tr>
-      <tr><td>Methodology</td><td>An N=8 pilot showed a factuality drop; scaling to N=100 removed it — a corrected false positive</td></tr>
+      <tr><th>Finding</th><th>Result (6 models)</th></tr>
+      <tr><td>Factuality</td><td>INT4 ≈ FP16 — <strong>replicated null</strong> across 3 models with paired data (McNemar p = 1.0, 1.0, 0.38)</td></tr>
+      <tr><td>Memorization</td><td>Dominated by <strong>model scale, not precision</strong> — the single-model "INT4 erases memorization" story did <em>not</em> replicate (mixed direction; larger INT4 models memorize more than small FP16)</td></tr>
+      <tr><td>Methodology</td><td>An N=8 pilot false positive and a single-model artifact were both corrected by scaling to 100 facts and 6 models</td></tr>
     </table>
     <p class="muted">
-      Honest scope: a 0.5B model memorizes weakly, so the memorization effect is directionally clear
-      but not conclusive. The scoped next step is a larger model where the FP16 memorization baseline
-      is strong enough to measure an INT4 collapse. Reproducible harness + pre-registered design + full devlog.
+      Honest scope: the clean story from one small model dissolved under replication — which is the
+      point of running six. Reproducible RAM/disk-safe multi-model sweep + pre-registered design + full devlog.
+      Code: <a href="https://github.com/pupa3066/quant-memorization-study">github.com/pupa3066/quant-memorization-study</a>
     </p>
   </div>
 
@@ -84,7 +84,9 @@
       by <em>access pattern</em> (tiered/selective) recover task success at lower cost, and can the tier
       assignment be automated? Built a reproducible harness with real SWE-bench test-execution grading
       and a from-scratch statistics layer (McNemar, bootstrap CIs, non-inferiority, Cochran–Mantel–Haenszel,
-      stratified permutation).
+      stratified permutation). The same "spend the expensive resource only where it changes behavior"
+      principle links this to the quantization work — a small advisor consumes that study's real analysis output.
+      Code: <a href="https://github.com/pupa3066/context-configuration-builder">github.com/pupa3066/context-configuration-builder</a>
     </p>
   </div>
 
