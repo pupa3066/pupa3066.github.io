@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Purnima Pathak — Research</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#666; --accent:#2b5797; --line:#e5e5e5; --bg:#fff; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         color: var(--ink); background: var(--bg); line-height: 1.6; margin: 0; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; }
+  header h1 { font-size: 2rem; margin: 0 0 4px; }
+  header .role { color: var(--muted); font-size: 1.05rem; margin: 0 0 8px; }
+  header .links a { color: var(--accent); text-decoration: none; margin-right: 14px; font-size: .95rem; }
+  header .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  p.lead { font-size: 1.08rem; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin: 18px 0; }
+  .card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+  .tag { display: inline-block; background: #eef3fb; color: var(--accent); border-radius: 999px;
+         padding: 2px 10px; font-size: .78rem; margin: 0 6px 8px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .92rem; }
+  th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+  th { background: #fafafa; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  code { background: #f5f5f5; padding: 1px 5px; border-radius: 4px; font-size: .88em; }
+  footer { margin-top: 48px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Purnima Pathak</h1>
+    <p class="role">Empirical ML / NLP researcher — data-centric interpretability, model reliability, on-device efficiency</p>
+    <p class="links">
+      <a href="mailto:purnima.pathak19@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/purnima-pathak-86597b296/">LinkedIn</a>
+      <a href="https://github.com/pupa3066">GitHub</a>
+      <a href="https://www.linkedin.com/in/purnima-pathak-86597b296/">CV / LinkedIn</a>
+    </p>
+  </header>
+
+  <p class="lead">
+    I study <strong>how the data and interventions applied to a model change its behavior</strong> —
+    memorization, factuality, and reliability — with a measurement-first methodology. I build the full
+    experimental apparatus (probes, real test-execution grading, statistics from scratch) and hold my
+    own results to a hard standard: I report nulls and correct my own false positives.
+  </p>
+
+  <h2>Research</h2>
+
+  <div class="card">
+    <h3>Does quantization change what a model memorizes?</h3>
+    <span class="tag">Data-Centric Interpretability</span>
+    <span class="tag">Memorization</span>
+    <span class="tag">Efficiency</span>
+    <p>
+      Using an efficiency knob (INT8/INT4 quantization) as the independent variable and model behavior
+      as the dependent variable, I measure whether reducing precision changes (a) memorization —
+      via high-surprisal token reconstruction (extending Ravichander et al., 2025) — and (b) closed-book
+      factual accuracy on popularity-stratified questions (PopQA).
+    </p>
+    <table>
+      <tr><th>Finding</th><th>Result</th></tr>
+      <tr><td>Factuality (N=100 PopQA)</td><td>INT4 ≈ FP16, McNemar p=1.0, CI [−0.10, +0.08] — <strong>null</strong></td></tr>
+      <tr><td>Memorization (N=40, 3 precisions)</td><td>GAP declines monotonically FP16 0.025 → INT8 0.017 → INT4 0.000 — <strong>directional, underpowered</strong></td></tr>
+      <tr><td>Methodology</td><td>An N=8 pilot showed a factuality drop; scaling to N=100 removed it — a corrected false positive</td></tr>
+    </table>
+    <p class="muted">
+      Honest scope: a 0.5B model memorizes weakly, so the memorization effect is directionally clear
+      but not conclusive. The scoped next step is a larger model where the FP16 memorization baseline
+      is strong enough to measure an INT4 collapse. Reproducible harness + pre-registered design + full devlog.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Access-pattern-tiered context for coding agents</h3>
+    <span class="tag">Reliable Information Synthesis</span>
+    <span class="tag">Agents</span>
+    <p>
+      A pre-registered, falsifiable study turning a published negative result on repository context
+      files (Gloaguen et al., ETH, 2026) into a constructive controlled experiment: does loading context
+      by <em>access pattern</em> (tiered/selective) recover task success at lower cost, and can the tier
+      assignment be automated? Built a reproducible harness with real SWE-bench test-execution grading
+      and a from-scratch statistics layer (McNemar, bootstrap CIs, non-inferiority, Cochran–Mantel–Haenszel,
+      stratified permutation).
+    </p>
+  </div>
+
+  <h2>Approach</h2>
+  <p>
+    Pre-register hypotheses. Use only measured facts; label everything unverified. Build the instrument
+    correctly (I caught and documented a memorization probe that measured nothing, and a factuality
+    ceiling effect). Prefer an honest null or a characterized tradeoff over an inflated number.
+  </p>
+
+  <footer>
+    Findings above are measured on real models and reproducible.
+  </footer>
+</div>
+</body>
+</html>
