@@ -69,7 +69,10 @@
     </table>
     <p class="muted">
       Honest scope: the clean story from one small model dissolved under replication — which is the
-      point of running six. Reproducible RAM/disk-safe multi-model sweep + pre-registered design + full devlog.
+      point of running six. <strong>Cross-modality check:</strong> the same "INT4 preserves the intended
+      output" result holds in two settings I measured — LLM factual accuracy (this study) and diffusion
+      image fidelity (SDXL UNet, fp16→int4 at 3.8× compression, cosine 0.997–0.998) — while staying
+      orthogonal on memorization. Reproducible RAM/disk-safe multi-model sweep + pre-registered design + full devlog.
       Code: <a href="https://github.com/pupa3066/quant-memorization-study">github.com/pupa3066/quant-memorization-study</a>
     </p>
   </div>
