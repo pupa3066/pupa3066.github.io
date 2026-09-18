@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Purnima Pathak — Research</title>
+<title>Purnima Pathak - Research</title>
 <style>
   :root { --ink:#1a1a1a; --muted:#666; --accent:#2b5797; --line:#e5e5e5; --bg:#fff; }
   * { box-sizing: border-box; }
@@ -32,18 +32,18 @@
 <div class="wrap">
   <header>
     <h1>Purnima Pathak</h1>
-    <p class="role">Empirical ML / NLP researcher — data-centric interpretability, model reliability, on-device efficiency</p>
+    <p class="role">Empirical ML / NLP researcher: data-centric interpretability, model reliability, on-device efficiency</p>
     <p class="links">
       <a href="mailto:purnima.pathak19@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/purnima-pathak-86597b296/">LinkedIn</a>
       <a href="https://github.com/pupa3066">GitHub</a>
-      <a href="https://www.linkedin.com/in/purnima-pathak-86597b296/">CV / LinkedIn</a>
+      <a href="https://orcid.org/0009-0000-6441-7962">ORCID</a>
     </p>
   </header>
 
   <p class="lead">
-    I study <strong>how the data and interventions applied to a model change its behavior</strong> —
-    memorization, factuality, and reliability — with a measurement-first methodology. I build the full
+    I study <strong>how the data and interventions applied to a model change its behavior</strong>:
+    memorization, factuality, and reliability, with a measurement-first methodology. I build the full
     experimental apparatus (probes, real test-execution grading, statistics from scratch) and hold my
     own results to a hard standard: I report nulls and correct my own false positives.
   </p>
@@ -51,35 +51,36 @@
   <h2>Research</h2>
 
   <div class="card">
-    <h3>Does quantization change what a model memorizes?</h3>
+    <h3>The Effect of Low-Bit Quantization on Memorization and Factual Recall in Language Models</h3>
     <span class="tag">Data-Centric Interpretability</span>
     <span class="tag">Memorization</span>
     <span class="tag">Efficiency</span>
     <p>
       Using an efficiency knob (INT8/INT4 quantization) as the independent variable and model behavior
-      as the dependent variable, I measure whether reducing precision changes (a) memorization —
-      via high-surprisal token reconstruction (extending Ravichander et al., 2025) — and (b) closed-book
+      as the dependent variable, I measure whether reducing precision changes (a) memorization,
+      via high-surprisal token reconstruction (extending Ravichander et al., 2025, arXiv:2503.12072), and (b) closed-book
       factual accuracy on popularity-stratified questions (PopQA).
     </p>
     <table>
       <tr><th>Finding</th><th>Result (6 models)</th></tr>
-      <tr><td>Factuality</td><td>INT4 ≈ FP16 — <strong>replicated null</strong> across 3 models with paired data (McNemar p = 1.0, 1.0, 0.38)</td></tr>
-      <tr><td>Memorization</td><td>Dominated by <strong>model scale, not precision</strong> — the single-model "INT4 erases memorization" story did <em>not</em> replicate (mixed direction; larger INT4 models memorize more than small FP16)</td></tr>
+      <tr><td>Factuality</td><td>INT4 statistically indistinguishable from FP16: a <strong>replicated null</strong> across 3 models with paired data (McNemar p = 1.0, 1.0, 0.38)</td></tr>
+      <tr><td>Memorization</td><td>Dominated by <strong>model scale, not precision</strong>: the single-model "INT4 erases memorization" story did <em>not</em> replicate (mixed direction; larger INT4 models memorize more than small FP16)</td></tr>
       <tr><td>Methodology</td><td>An N=8 pilot false positive and a single-model artifact were both corrected by scaling to 100 facts and 6 models</td></tr>
     </table>
     <p class="muted">
-      Honest scope: the clean story from one small model dissolved under replication — which is the
+      Honest scope: the clean story from one small model dissolved under replication, which is the
       point of running six. <strong>Cross-modality check:</strong> the same "INT4 preserves the intended
-      output" result holds in two settings I measured — LLM factual accuracy (this study) and diffusion
-      image fidelity (SDXL UNet, fp16→int4 at 3.8× compression, cosine 0.997–0.998) — while staying
-      orthogonal on memorization. Reproducible RAM/disk-safe multi-model sweep + pre-registered design + full devlog.
+      output" result holds in two settings I measured, LLM factual accuracy (this study) and diffusion
+      image fidelity (SDXL UNet, fp16 to int4 at 3.8x compression, cosine 0.997 to 0.998), while staying
+      orthogonal on memorization. Reproducible RAM/disk-safe multi-model sweep, pre-registered design, full devlog.
+      Cross-hardware replication (NVIDIA CUDA) contributed by Akshay Upadhyay.
       Code: <a href="https://github.com/pupa3066/quant-memorization-study">github.com/pupa3066/quant-memorization-study</a>
-      · <a href="https://doi.org/10.6084/m9.figshare.33858859">DOI: 10.6084/m9.figshare.33858859</a>
+      &middot; <a href="https://doi.org/10.6084/m9.figshare.33858859">DOI: 10.6084/m9.figshare.33858859</a>
     </p>
   </div>
 
   <div class="card">
-    <h3>Access-pattern-tiered context for coding agents</h3>
+    <h3>Consistent Context Kit: access-pattern-tiered context for coding agents</h3>
     <span class="tag">Reliable Information Synthesis</span>
     <span class="tag">Agents</span>
     <p>
@@ -87,9 +88,9 @@
       files (Gloaguen et al., ETH, 2026) into a constructive controlled experiment: does loading context
       by <em>access pattern</em> (tiered/selective) recover task success at lower cost, and can the tier
       assignment be automated? Built a reproducible harness with real SWE-bench test-execution grading
-      and a from-scratch statistics layer (McNemar, bootstrap CIs, non-inferiority, Cochran–Mantel–Haenszel,
+      and a from-scratch statistics layer (McNemar, bootstrap CIs, non-inferiority, Cochran-Mantel-Haenszel,
       stratified permutation). The same "spend the expensive resource only where it changes behavior"
-      principle links this to the quantization work — a small advisor consumes that study's real analysis output.
+      principle links this to the quantization work; a small advisor consumes that study's real analysis output.
       Code: <a href="https://github.com/pupa3066/context-configuration-builder">github.com/pupa3066/context-configuration-builder</a>
     </p>
   </div>
